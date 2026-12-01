@@ -1,0 +1,35 @@
+{
+  "request": {
+    "opening_cents": 1000,
+    "activity": [
+      {
+        "type": "sale",
+        "cents": 750
+      },
+      {
+        "type": "deposit",
+        "cents": 500
+      },
+      {
+        "type": "refund",
+        "cents": 175
+      }
+    ],
+    "denominations": [
+      {
+        "unit_cents": 1000,
+        "count": 1
+      },
+      {
+        "unit_cents": 25,
+        "count": 2
+      }
+    ]
+  },
+  "result": {
+    "expected_cents": 1075,
+    "counted_cents": 1050,
+    "variance_cents": -25,
+    "status": "short"
+  }
+}

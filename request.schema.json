@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "opening_cents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "activity": {
+      "maxItems": 400,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "sale",
+              "refund",
+              "paid_in",
+              "paid_out",
+              "deposit"
+            ]
+          },
+          "cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "type",
+          "cents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "denominations": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unit_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "unit_cents",
+          "count"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "opening_cents",
+    "activity",
+    "denominations"
+  ],
+  "additionalProperties": false
+}
